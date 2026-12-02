@@ -1,0 +1,12 @@
+{
+  "match": "instance_id+start_char+end_char",
+  "instances": 549,
+  "gold_mentions": 21282,
+  "predicted_mentions": 20339,
+  "true_positives": 19309,
+  "false_positives": 1030,
+  "false_negatives": 1973,
+  "micro_precision": 0.949358375534687,
+  "micro_recall": 0.907292547692886,
+  "micro_f1": 0.9278489224189711
+}

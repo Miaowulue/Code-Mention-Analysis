@@ -1,0 +1,5 @@
+dataset,reports_with_DLS,mean_DLS_names,mean_DLS_name_share_pct,mean_DLS_occurrences,mean_DLS_occurrence_share_pct,name_majority_reports,name_majority_pct,occurrence_majority_reports,occurrence_majority_pct
+LTR,9223,11.61,67.65,29.70,70.34,5937,64.37,6346,68.81
+ABLoTS,3736,13.08,67.35,31.85,69.43,2503,67.00,2681,71.76
+SWE-bench Lite,273,16.53,85.22,40.93,86.82,263,96.34,262,95.97
+总体,13232,12.13,67.93,30.54,70.42,8703,65.77,9289,70.20

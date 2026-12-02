@@ -1,0 +1,15 @@
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+/data_processing/ABLoTS-dataset/
+/data_processing/LTR-dataset/
+/data_processing/SWE-bench_Lite/
+/data_processing/sources/*/*/
+/data_processing/preprocessing/intermediate/
+/data_processing/preprocessing/unified/
+/runs/
+/code_mention_extraction/evaluation/*.jsonl
+/code_mention_extraction/evaluation/samples_549_seed42_fixed/
+/rq_analysis/*/figures/
+/rq_analysis/*/tables/

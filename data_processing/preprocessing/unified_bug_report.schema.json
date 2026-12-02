@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "UnifiedBugReport",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "dataset", "project", "instance_id", "source_id",
+    "summary", "description", "repository", "patches"
+  ],
+  "properties": {
+    "dataset": {"enum": ["ltr", "ablots", "swe_bench_lite"]},
+    "project": {"type": "string", "minLength": 1},
+    "instance_id": {"type": "string", "minLength": 1},
+    "source_id": {"type": "string", "minLength": 1},
+    "summary": {"type": ["string", "null"]},
+    "description": {"type": ["string", "null"]},
+    "repository": {"type": "string", "minLength": 1},
+    "patches": {
+      "type": "array",
+      "items": {"$ref": "#/$defs/patch"}
+    }
+  },
+  "$defs": {
+    "patch": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "base_commit", "fix_commit", "patch", "changed_files",
+        "fixed_files", "fixed_methods"
+      ],
+      "properties": {
+        "base_commit": {"type": ["string", "null"]},
+        "fix_commit": {"type": ["string", "null"]},
+        "patch": {"type": "string", "minLength": 1},
+        "changed_files": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/changed_file"}
+        },
+        "fixed_files": {
+          "type": "array",
+          "items": {"type": "string", "minLength": 1},
+          "uniqueItems": true
+        },
+        "fixed_methods": {
+          "type": "array",
+          "items": {"$ref": "#/$defs/fixed_method"}
+        }
+      }
+    },
+    "changed_file": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["old_path", "new_path", "change_type"],
+      "properties": {
+        "old_path": {"type": ["string", "null"]},
+        "new_path": {"type": ["string", "null"]},
+        "change_type": {
+          "enum": ["added", "modified", "deleted", "renamed", "copied"]
+        }
+      }
+    },
+    "fixed_method": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "file_path", "language", "kind", "name", "qualified_name",
+        "signature", "start_line", "end_line"
+      ],
+      "properties": {
+        "file_path": {"type": "string", "minLength": 1},
+        "language": {"enum": ["java", "python"]},
+        "kind": {"enum": ["method", "constructor", "function"]},
+        "name": {"type": "string", "minLength": 1},
+        "qualified_name": {"type": "string", "minLength": 1},
+        "signature": {"type": "string", "minLength": 1},
+        "start_line": {"type": "integer", "minimum": 1},
+        "end_line": {"type": "integer", "minimum": 1}
+      }
+    }
+  }
+}
